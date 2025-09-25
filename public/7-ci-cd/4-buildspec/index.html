@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.128.0">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Set up pipeline with buildspec.yml :: AWS System Manager</title>
+
+    
+    <link href="/css/nucleus.css?1754049833" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1754049833" rel="stylesheet">
+    <link href="/css/hybrid.css?1754049833" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1754049833" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1754049833" rel="stylesheet">
+    <link href="/css/auto-complete.css?1754049833" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1754049833" rel="stylesheet">
+    <link href="/css/theme.css?1754049833" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1754049833" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1754049833" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1754049833"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/7-ci-cd/4-buildspec/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1754049833"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1754049833"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/\/localhost:1313\/";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1754049833"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/" title="Introduction" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-introduce/">
+           <b> 1. </b> Introduction
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/1.1-overview/" title="ShopNow Microservices Overview Architecture" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-introduce/1.1-overview/">
+           <b> 1.1 </b> ShopNow Microservices Overview Architecture
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/1.2-gitops-workflow/" title="Introduction to GitOps Workflow" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-introduce/1.2-gitops-workflow/">
+           <b> 1.2 </b> Introduction to GitOps Workflow
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/1.3-argocd/" title="Deploy Application with ArgoCD and Helm Chart" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-introduce/1.3-argocd/">
+           <b> 1.3 </b> Deploy Application with ArgoCD and Helm Chart
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/1.4-kong-gateway/" title="Introduction to Kong Gateway" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-introduce/1.4-kong-gateway/">
+           <b> 1.4 </b> Introduction to Kong Gateway
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/1.5-sonarqube/" title="Introduction to SonarQube" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-introduce/1.5-sonarqube/">
+           <b> 1.5 </b> Introduction to SonarQube
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-high-level-design/" title="High Level Design" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/2-high-level-design/">
+           <b> 2. </b> High Level Design
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-high-level-design/2.1-aws-architecture/" title="AWS Architecture" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/2-high-level-design/2.1-aws-architecture/">
+           <b> 2.1 </b> AWS Architecture
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-high-level-design/2.2-ci-cd-pipeline/" title="CI/CD Pipeline" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/2-high-level-design/2.2-ci-cd-pipeline/">
+           <b> 2.2 </b> CI/CD Pipeline
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-high-level-design/2.3-gitops-architecture/" title="GitOps Architecture" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/2-high-level-design/2.3-gitops-architecture/">
+           <b> 2.3 </b> GitOps Architecture
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-aws-resource/" title="Setup AWS Resources" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-aws-resource/">
+           <b> 3. </b> Setup AWS Resources
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-aws-resource/3.1-aws-cli/" title="Install AWS CLI and eksctl" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-aws-resource/3.1-aws-cli/">
+           <b> 3.1 </b> Install AWS CLI and eksctl
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-aws-resource/3.2-eks-cluster/" title="Create ECR Repository and EKS Cluster" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-aws-resource/3.2-eks-cluster/">
+           <b> 3.2 </b> Create ECR Repository and EKS Cluster
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-aws-resource/3.3-project-repository/" title="Project Repository" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-aws-resource/3.3-project-repository/">
+           <b> 3.3 </b> Project Repository
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-aws-resource/3.4-helm-chart/" title="Helm Chart Repository" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-aws-resource/3.4-helm-chart/">
+           <b> 3.4. </b> Helm Chart Repository
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-aws-resource/3.5-route53/" title="Create Route 53 Hosted Zone and ACM Certificate" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-aws-resource/3.5-route53/">
+           <b> 3.5. </b> Create Route 53 Hosted Zone and ACM Certificate
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-eks-cluster/" title="Configure EKS Cluster" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/4-eks-cluster/">
+           <b> 4. </b> Configure EKS Cluster
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-eks-cluster/4.1-ingress/" title="Install Ingress Controller" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/4-eks-cluster/4.1-ingress/">
+           <b> 4.1. </b> Install Ingress Controller
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-eks-cluster/4.2-ebs/" title="Setup EBS Volume" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/4-eks-cluster/4.2-ebs/">
+           <b> 4.2. </b> Setup EBS Volume
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-eks-cluster/4.3-storage-classes/" title="Configure Storage Classes" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/4-eks-cluster/4.3-storage-classes/">
+           <b> 4.3. </b> Configure Storage Classes
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-tools/" title="Install Required Tools" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/5-tools/">
+           <b> 5. </b> Install Required Tools
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-tools/5.1-argocd/" title="Install ArgoCD" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/5-tools/5.1-argocd/">
+           <b> 5.1. </b> Install ArgoCD
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-tools/5.2-sonarqube/" title="Install SonarQube" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/5-tools/5.2-sonarqube/">
+           <b> 5.2 </b> Install SonarQube
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-application/" title="Deploy Application with ArgoCD" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-application/">
+           <b> 6. </b> Deploy Application with ArgoCD
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-application/1-frontend/" title="Frontend Deployment" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-application/1-frontend/">
+           <b> 6.1 </b> Frontend Deployment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-application/2-database/" title="System Database Deployment" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-application/2-database/">
+           <b> 6.2 </b> System Database Deployment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-application/3-backend-services/" title="Backend Services Deployment" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-application/3-backend-services/">
+           <b> 6.3. </b> Backend Services Deployment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-application/4-konggateway/" title="Kong Gateway Deployment" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-application/4-konggateway/">
+           <b> 6.4 </b> Kong Gateway Deployment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ci-cd/" title="CI/CD Deployment" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="/7-ci-cd/">
+           <b> 7. </b> CI/CD Deployment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ci-cd/1-create-secret-key/" title="Create Secret Key" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/7-ci-cd/1-create-secret-key/">
+           <b> 7.1 </b> Create Secret Key
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ci-cd/2-iam-codebuild/" title="Configure IAM for CodeBuild" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/7-ci-cd/2-iam-codebuild/">
+           <b> 7.2 </b> Configure IAM for CodeBuild
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ci-cd/3-codebuild/" title="Configure CodeBuild" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/7-ci-cd/3-codebuild/">
+           <b> 7.3 </b> Configure CodeBuild
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ci-cd/4-buildspec/" title="Set up pipeline with buildspec.yml" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/7-ci-cd/4-buildspec/">
+           <b> 7.4 </b> Set up pipeline with buildspec.yml
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ci-cd/5-check-pipeline/" title="Check Pipeline" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/7-ci-cd/5-check-pipeline/">
+           <b> 7.5 </b> Check Pipeline
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/8-cleanup/" title="Clean Up Resources" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/8-cleanup/">
+           <b> 8. </b> Clean Up Resources
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/9-reference/" title="Reference Documentation" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/9-reference/">
+           <b> 9. </b> Reference Documentation
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj/"><i class='fab fa-facebook'></i> AWS Study Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/7-ci-cd/4-buildspec/" selected>English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/7-ci-cd/4-buildspec/">Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7920860&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>25/7/2025</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i> <a href="https://www.linkedin.com/in/tranvix0910"  style="color:orange">Trần Vĩ  </a> <br>
+               
+        </i>
+        </left>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='/'>Deploy Cloud-Native Microservices</a> > <a href='/7-ci-cd/'>CI/CD Deployment</a> > Set up pipeline with buildspec.yml
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Set up pipeline with buildspec.yml
+            </h1>
+          
+
+        
+
+
+
+	<p>In this section, you will learn how to define the <code>buildspec.yml</code> file – the blueprint of the CI/CD process with AWS CodeBuild. We will configure two sample pipelines: one for Frontend (ReactJS) and one for Backend (Java Spring Boot).</p>
+<p>Each file performs the main steps such as:</p>
+<ul>
+<li>
+<p>Install environment.</p>
+</li>
+<li>
+<p>Analyze source code quality with SonarQube.</p>
+</li>
+<li>
+<p>Build Docker image.</p>
+</li>
+<li>
+<p>Push image to ECR.</p>
+</li>
+<li>
+<p>Automatically update Helm Chart in the configuration Git repo.</p>
+</li>
+</ul>
+<h4 id="create-buildspecyml-file-for-frontend-reactjs">Create buildspec.yml file for Frontend ReactJS</h4>
+<p>Place this file in the root directory of the frontend source code:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">version</span>: <span style="color:#ae81ff">0.2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">env</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">secrets-manager</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">GITHUB_TOKEN</span>: <span style="color:#e6db74">&#34;workshop-2-shopnow-github-access-token:GITHUB_TOKEN&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">SONAR_TOKEN</span>: <span style="color:#e6db74">&#34;workshop-2-shopnow-sonarqube-access-token:SONARQUBE_TOKEN&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">phases</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">install</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">runtime-versions</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">nodejs</span>: <span style="color:#ae81ff">latest</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Installing dependencies...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">npm install</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">apt-get update &amp;&amp; apt-get install -y git curl unzip openjdk-17-jdk</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Installing sonar-scanner...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">wget --tries=3 https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-7.1.0.4889-linux-x64.zip</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">unzip sonar-scanner-cli-7.1.0.4889-linux-x64.zip</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">mv sonar-scanner-7.1.0.4889-linux-x64 /opt/sonar-scanner</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">export PATH=$PATH:/opt/sonar-scanner/bin</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">pre_build</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Pre-build steps...&#34;</span>
+</span></span><span style="display:flex;"><span>      - |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        GIT_TAG=$(git describe --tags --abbrev=0 2&gt;/dev/null || echo &#34;v0.0.0&#34;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        GIT_HASH=$(git rev-parse --short HEAD)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        TAG_NAME=&#34;${GIT_TAG}_${GIT_HASH}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        export TAG_NAME
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        echo &#34;Using image tag: $TAG_NAME&#34;</span>        
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">test -f &#34;package.json&#34; || { echo &#34;Missing package.json&#34;; exit 1; }</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">test -f &#34;Dockerfile&#34; || { echo &#34;Missing Dockerfile&#34;; exit 1; }</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Running SonarQube analysis...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">sonar-scanner -Dsonar.sources=&#34;./src/&#34; -Dsonar.projectKey=&#34;shopnow-frontend&#34; -Dsonar.projectName=&#34;shopnow-frontend&#34; -Dsonar.projectVersion=&#34;${TAG_NAME}&#34; -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN}</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Logging into ECR...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_LOGIN_URI</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">build</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Building Docker image...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker build -t $ECR_REPOSITORY_URI:$TAG_NAME .</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Running smoke test...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker run --rm -d --name test-frontend -p 80:80 $ECR_REPOSITORY_URI:$TAG_NAME</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">sleep 5 &amp;&amp; curl -f http://localhost:80 || echo &#34;Test failed&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker stop test-frontend || true</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker rm test-frontend || true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">post_build</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Pushing image to ECR...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker push $ECR_REPOSITORY_URI:$TAG_NAME</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Updating Helm chart values...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">mkdir -p config-repo &amp;&amp; cd config-repo</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git clone $CONFIG_REPO_URL . &amp;&amp; git config user.email &#34;tranvix.work@gmail.com&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git config user.name &#34;Tran Dai Vi - N22DCCI044&#34;</span>
+</span></span><span style="display:flex;"><span>      - &gt;<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        sed -i &#34;s/^  tag.*/  tag: \&#34;$TAG_NAME\&#34;/&#34; shopnow-frontend-chart/values.yaml</span>        
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git add shopnow-frontend-chart/values.yaml</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git commit -m &#34;Update frontend image version to $TAG_NAME&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git remote set-url origin https://$GITHUB_TOKEN@github.com/tranvix0910/shopnow-frontend-config.git</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git push origin main</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">cd ..</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Frontend build &amp; deploy completed for tag $TAG_NAME&#34;</span>
+</span></span></code></pre></div><h4 id="create-buildspecyml-file-for-backend-java-spring-boot">Create buildspec.yml file for Backend Java Spring Boot</h4>
+<p>Similarly, place the <code>buildspec.yml</code> file in the root directory of the backend project:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">version</span>: <span style="color:#ae81ff">0.2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">env</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">secrets-manager</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">GITHUB_TOKEN</span>: <span style="color:#e6db74">&#34;workshop-2-shopnow-github-access-token:GITHUB_TOKEN&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">SONAR_TOKEN</span>: <span style="color:#e6db74">&#34;workshop-2-shopnow-sonarqube-access-token:SONARQUBE_TOKEN&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">phases</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">install</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">runtime-versions</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">java</span>: <span style="color:#ae81ff">corretto17</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Installing Maven &amp; sonar-scanner...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">apt-get update &amp;&amp; apt-get install -y git curl unzip maven</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">wget --tries=3 https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-7.1.0.4889-linux-x64.zip</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">unzip sonar-scanner-cli-7.1.0.4889-linux-x64.zip</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">mv sonar-scanner-7.1.0.4889-linux-x64 /opt/sonar-scanner</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">export PATH=$PATH:/opt/sonar-scanner/bin</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">pre_build</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Pre-build steps...&#34;</span>
+</span></span><span style="display:flex;"><span>      - |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        GIT_TAG=$(git describe --tags --abbrev=0 2&gt;/dev/null || echo &#34;v0.0.0&#34;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        GIT_HASH=$(git rev-parse --short HEAD)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        TAG_NAME=&#34;${GIT_TAG}_${GIT_HASH}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        export TAG_NAME
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        echo &#34;Using image tag: $TAG_NAME&#34;</span>        
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">test -f &#34;pom.xml&#34; || { echo &#34;Missing pom.xml&#34;; exit 1; }</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">test -f &#34;Dockerfile&#34; || { echo &#34;Missing Dockerfile&#34;; exit 1; }</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Building Java app...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">mvn clean package -DskipTests</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Running SonarQube analysis...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">sonar-scanner -Dsonar.projectKey=&#34;shopnow-user-service&#34; -Dsonar.projectName=&#34;shopnow-user-service&#34; -Dsonar.projectVersion=&#34;${TAG_NAME}&#34; -Dsonar.sources=src/main/java -Dsonar.java.binaries=target -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN}</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Logging into ECR...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_LOGIN_URI</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">build</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Building Docker image...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker build -t $ECR_REPOSITORY_URI:$TAG_NAME .</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Running health check...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker run --rm -d --name user-service -p 5865:5865 $ECR_REPOSITORY_URI:$TAG_NAME</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">sleep 10 &amp;&amp; curl -f http://localhost:5865/actuator/health || echo &#34;Health check failed&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker stop user-service || true</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker rm user-service || true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">post_build</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">commands</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Pushing image to ECR...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">docker push $ECR_REPOSITORY_URI:$TAG_NAME</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Updating Helm chart values...&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">mkdir -p config-repo &amp;&amp; cd config-repo</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git clone $CONFIG_REPO_URL . &amp;&amp; git config user.email &#34;tranvix.work@gmail.com&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git config user.name &#34;Tran Dai Vi - N22DCCI044&#34;</span>
+</span></span><span style="display:flex;"><span>      - &gt;<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        sed -i &#34;s/^  tag.*/  tag: \&#34;$TAG_NAME\&#34;/&#34; shopnow-user-service-chart/values.yaml</span>        
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git add shopnow-user-service-chart/values.yaml</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git commit -m &#34;Update Java service image version to $TAG_NAME&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git remote set-url origin https://$GITHUB_TOKEN@github.com/tranvix0910/shopnow-backend-config.git</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">git push origin main</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">cd ..</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">echo &#34;Backend build &amp; deploy completed for tag $TAG_NAME&#34;</span>
+</span></span></code></pre></div><p><code>TAG_NAME</code>: Created from Git tag or commit hash, helps accurately version Docker images.</p>
+<p><code>SONAR_TOKEN</code>: Retrieved from Secrets Manager, used for authentication when sending SonarQube reports.</p>
+<p><code>ECR_REPOSITORY_URI</code>: URI of the Docker repository on Amazon ECR.</p>
+<p><code>CONFIG_REPO_URL</code>: Repository containing the application configuration Helm Chart.</p>
+<p>These variables have all been configured in the CodeBuild Environment Variables.</p>
+<p>Note: The remaining services in the system can use the same buildspec.yml structure as presented. You just need to adjust a few specific details such as:</p>
+<ul>
+<li>
+<p><code>sonar.projectKey</code> &amp; <code>sonar.projectName</code>: Project name in SonarQube.</p>
+</li>
+<li>
+<p>Service name when running container for testing.</p>
+</li>
+<li>
+<p>Corresponding Helm chart directory name in the configuration repo.</p>
+</li>
+</ul>
+
+<div class="notices note" ><p>The buildspec.yml files are all pre-configured in their respective repositories. You can refer to the repositories I introduced in the <a href="/">Introduction</a>.</p>
+</div>
+
+<p>Reusing configuration helps simplify the CI/CD process, increases consistency and ease of maintenance for the entire system.</p>
+<p>Thus, you have completed setting up the buildspec.yml file for both frontend and backend services in the project. In the next section, we will proceed to test the entire pipeline using AWS CodeBuild to ensure everything works as expected.</p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/7-ci-cd/3-codebuild/" title="Configure CodeBuild"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/7-ci-cd/5-check-pipeline/" title="Check Pipeline" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1754049834"></script>
+    <script src="/js/perfect-scrollbar.min.js?1754049834"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1754049834"></script>
+    <script src="/js/jquery.sticky.js?1754049834"></script>
+    <script src="/js/featherlight.min.js?1754049834"></script>
+    <script src="/js/highlight.pack.js?1754049834"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1754049834"></script>
+    <script src="/js/learn.js?1754049834"></script>
+    <script src="/js/hugo-learn.js?1754049834"></script>
+
+    <link href="/mermaid/mermaid.css?1754049834" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1754049834"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

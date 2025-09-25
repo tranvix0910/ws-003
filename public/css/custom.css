@@ -1,0 +1,109 @@
+/* Custom Code Block Styling */
+.highlight {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 1.5rem 0;
+    overflow: hidden;
+}
+
+.highlight pre {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    padding: 1.5rem;
+    margin: 0;
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+/* Syntax highlighting colors */
+.highlight .k { color: #ff79c6; } /* Keyword */
+.highlight .s { color: #f1fa8c; } /* String */
+.highlight .n { color: #bd93f9; } /* Number */
+.highlight .o { color: #ff79c6; } /* Operator */
+.highlight .p { color: #f8f8f2; } /* Punctuation */
+.highlight .c1 { color: #6272a4; } /* Comment */
+.highlight .cm { color: #6272a4; } /* Comment.Multiline */
+.highlight .cp { color: #ff79c6; } /* Comment.Preproc */
+.highlight .c { color: #6272a4; } /* Comment.Single */
+.highlight .ch { color: #6272a4; } /* Comment.Hashbang */
+.highlight .cpf { color: #6272a4; } /* Comment.PreprocFile */
+.highlight .c1 { color: #6272a4; } /* Comment.Single */
+.highlight .cs { color: #6272a4; } /* Comment.Special */
+
+/* Code block with language indicator */
+.code-header {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 0.75rem 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-header::before {
+    content: attr(data-lang);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Copy button */
+.copy-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Inline code styling */
+code {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85em;
+}
+
+/* Code block with line numbers */
+.highlight .linenos {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem 0.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: right;
+    color: #6272a4;
+    font-size: 0.8rem;
+}
+
+/* Dark theme for code blocks */
+.dark .highlight pre {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .highlight pre {
+        font-size: 0.8rem;
+        padding: 1rem;
+    }
+    
+    .code-header {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.7rem;
+    }
+} 
